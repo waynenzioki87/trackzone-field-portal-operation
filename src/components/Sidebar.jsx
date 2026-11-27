@@ -4,6 +4,7 @@ import {
   FaUsers,
   FaChartBar,
   FaCog,
+  FaBoxes,
   FaSignOutAlt,
 } from "react-icons/fa";
 
@@ -70,6 +71,13 @@ function Sidebar({ sidebarOpen, toggleSidebar }) {
           <NavLink to="/reports" className="nav-link" onClick={toggleSidebar}>
             <FaChartBar className="me-2" />
             Reports
+          </NavLink>
+        </li>}
+
+        {!isTechnician && <li className="nav-item">
+          <NavLink to="/operations" className="nav-link" onClick={toggleSidebar}>
+            <FaBoxes className="me-2" />
+            Operations
           </NavLink>
         </li>}
 

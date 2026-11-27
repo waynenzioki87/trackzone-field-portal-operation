@@ -12,6 +12,8 @@ import Settings from "./pages/Settings";
 import VerifyEmail from "./pages/VerifyEmail";
 import ResetPassword from "./pages/ResetPassword";
 import ProtectedRoute from "./components/ProtectedRoute";
+import Tracking from "./pages/Tracking";
+import Operations from "./pages/Operations";
 
 function App() {
   return (
@@ -24,6 +26,8 @@ function App() {
       <Route path="/jobs" element={<ProtectedRoute><Jobs /></ProtectedRoute>} />
       <Route path="/reports" element={<ProtectedRoute roles={["Owner", "Admin", "Dispatcher"]}><Reports /></ProtectedRoute>} />
       <Route path="/settings" element={<ProtectedRoute><Settings /></ProtectedRoute>} />
+      <Route path="/operations" element={<ProtectedRoute roles={["Owner", "Admin", "Dispatcher"]}><Operations /></ProtectedRoute>} />
+      <Route path="/track/:token" element={<Tracking />} />
       <Route path="/not-authorized" element={<div className="container mt-5"><h2>Access denied</h2><p>Your account does not have permission to open this page.</p></div>} />
       <Route path="/verify-email/:token" element={<VerifyEmail />} />
       <Route path="/reset-password/:token" element={<ResetPassword />} />

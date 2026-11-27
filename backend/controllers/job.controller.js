@@ -1,6 +1,7 @@
 const Job = require("../models/Job.model");
 const User = require("../models/User");
 const { sendJobNotificationEmail } = require("../services/emailService");
+const crypto = require("crypto");
 
 const notifyAssignedTechnician = async (job) => {
   if (!job.assignedTechnician) return;
@@ -46,6 +47,8 @@ const getJobById = async (req, res) => {
 const createJob = async (req, res) => {
   try {
     const jobData = { ...req.body };
+    jobData.trackingToken = jobData.trackingToken || crypto.randomBytes(12).toString("hex");
+    jobData.timeline = [{ status: jobData.status || "Pending", note: "Job created", changedBy: req.user?.id || "System" }];
     if (jobData.assignedTechnician) jobData.status = "Assigned";
     const job = await Job.create(jobData);
 
@@ -68,6 +71,15 @@ const updateJob = async (req, res) => {
       updates.status = "Pending";
     }
 
+    const existingJob = await Job.findById(req.params.id);
+    if (!existingJob) return res.status(404).json({ message: "Job not found" });
+    if (updates.status && updates.status !== existingJob.status) {
+      updates.timeline = [...(existingJob.timeline || []), {
+        status: updates.status,
+        note: `Status changed from ${existingJob.status} to ${updates.status}`,
+        changedBy: req.user?.id || "System"
+      }];
+    }
     const job = await Job.findByIdAndUpdate(req.params.id, updates, {
       new: true,
       runValidators: true,

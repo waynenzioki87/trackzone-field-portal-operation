@@ -54,10 +54,34 @@ const jobSchema = new mongoose.Schema(
       default: "Pending",
     },
 
-    assignedTechnician: {
-      type: String,
-      default: "",
+    assignedTechnician: { type: String, default: "" },
+    assignedTechnicianId: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+    trackingToken: { type: String, unique: true, sparse: true },
+    customerId: { type: mongoose.Schema.Types.ObjectId, ref: "Customer" },
+    scheduledAt: Date,
+    estimatedArrivalAt: Date,
+    technicianLocation: {
+      latitude: Number,
+      longitude: Number,
+      updatedAt: Date
     },
+    jobLocation: {
+      latitude: Number,
+      longitude: Number
+    },
+    timeline: [{
+      status: String,
+      note: String,
+      changedAt: { type: Date, default: Date.now },
+      changedBy: String
+    }],
+    completionEvidence: {
+      technicianNotes: String,
+      signature: String,
+      photos: [{ type: String }],
+      completedAt: Date
+    },
+    customerRating: { score: { type: Number, min: 1, max: 5 }, comment: String, ratedAt: Date }
   },
   {
     timestamps: true,
